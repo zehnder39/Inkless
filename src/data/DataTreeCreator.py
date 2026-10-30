@@ -55,7 +55,7 @@ def make_unique(candidate: str, used_set: set) -> str:
 
 def parse_meta_file(meta_path: str):
     """
-    Parses a .meta file structured like:
+    Parses a .atlasmeta file structured like:
       textureSize=32
       0=dirt
       1=grass
@@ -115,9 +115,9 @@ class Walker:
                     self.registry.append((self.next_id, rel_path))
                     self.next_id += 1
 
-                    # Look for corresponding .meta file
+                    # Look for corresponding .atlasmeta file
                     base_name = os.path.splitext(f)[0]
-                    meta_path = os.path.join(disk_path, base_name + '.meta')
+                    meta_path = os.path.join(disk_path, base_name + '.atlasmeta')
                     _, tiles = parse_meta_file(meta_path)
 
                     if tiles:
