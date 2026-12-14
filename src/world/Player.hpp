@@ -3,7 +3,7 @@
 #include <SFML/Graphics.hpp>
 
 class InputManager;
-class TextureManager;
+struct RenderContext;
 
 class Player {
 	sf::Vector2f position;
@@ -15,5 +15,5 @@ public:
 	Player(sf::Vector2f pos);
 
 	void handleInput(InputManager& input);
-	void draw(sf::RenderWindow& window, TextureManager& textures);
+	void draw(RenderContext& renderContext);
 };

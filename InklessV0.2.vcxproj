@@ -163,6 +163,8 @@
     <ClCompile Include="src\utils\RandomGenerator.cpp" />
     <ClCompile Include="src\world\Chunk.cpp" />
     <ClCompile Include="src\world\items\ItemDef.hpp" />
+    <ClCompile Include="src\world\objectEntities\ObjectEntitiesDefining.cpp" />
+    <ClCompile Include="src\world\objectEntities\ObjectEntity.cpp" />
     <ClCompile Include="src\world\objects\ObjectManager.cpp" />
     <ClCompile Include="src\world\objects\ObjectRegistering.cpp" />
     <ClCompile Include="src\world\Player.cpp" />
@@ -170,6 +172,7 @@
   <ItemGroup>
     <ClInclude Include="src\core\Engine.hpp" />
     <ClInclude Include="src\core\Input.hpp" />
+    <ClInclude Include="src\core\RenderContext.hpp" />
     <ClInclude Include="src\data\DataIDs.hpp" />
     <ClInclude Include="src\data\DataPaths.hpp" />
     <ClInclude Include="src\data\TextureManager.hpp" />
@@ -180,16 +183,18 @@
     <ClInclude Include="src\utils\Math.hpp" />
     <ClInclude Include="src\utils\RandomGenerator.hpp" />
     <ClInclude Include="src\utils\UiUtil.hpp" />
+    <ClInclude Include="src\utils\VectorOperators.hpp" />
     <ClInclude Include="src\world\Chunk.hpp" />
-    <ClInclude Include="src\world\entities\Entity.hpp" />
-    <ClInclude Include="src\world\entities\objectEntities\ObjectEntity.hpp" />
-    <ClInclude Include="src\world\entities\Ticking.hpp" />
+    <ClInclude Include="src\world\objectEntities\ObjectEntitiesDefining.hpp" />
+    <ClInclude Include="src\world\objectEntities\ObjectEntity.hpp" />
     <ClInclude Include="src\world\objects\ObjectDef.hpp" />
     <ClInclude Include="src\world\objects\ObjectManager.hpp" />
     <ClInclude Include="src\world\objects\ObjectRegistering.hpp" />
     <ClInclude Include="src\world\Player.hpp" />
     <ClInclude Include="src\states\StateFactory.hpp" />
     <ClInclude Include="src\states\StateStack.hpp" />
+    <ClInclude Include="src\world\tickings\entites\Entity.hpp" />
+    <ClInclude Include="src\world\tickings\Ticking.hpp" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

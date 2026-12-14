@@ -5,8 +5,8 @@
 
 #include "src/core/Input.hpp"
 #include "src/states/StateStack.hpp"
-#include "src/data/TextureManager.hpp"
 #include "src/world/objects/ObjectManager.hpp"
+#include "src/core/RenderContext.hpp"
 
 class Engine {
 public:
@@ -15,9 +15,11 @@ public:
 
 private:
 	sf::RenderWindow window;
+	DebugSettings debugSettings;
+	TextureManager textures;
+	RenderContext renderContext;
 	InputManager input;
 	StateStack states;
-	TextureManager textures;
 	ObjectManager objects;
 	double accumulatedTime = 0;
 

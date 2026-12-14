@@ -25,5 +25,15 @@ void registerAllObjects(ObjectManager& manager)
 		.droppedItems = {static_cast<int>(ItemID::stone)},
 		.droppedQuantityMinMax = {{5, 10}}
 		});
+	manager.registerObject({
+		.textureID = static_cast<int>(Data::textures::objects::ID::tree),
+		.textureScale = { 2.f, 2.f },
+		.size = 2,
+		.solid = true,
+		.breakable = true,
+		.hardness = 70,
+		.droppedItems = {},
+		.droppedQuantityMinMax = {}
+		});
 }
 

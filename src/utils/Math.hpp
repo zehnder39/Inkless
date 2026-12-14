@@ -13,6 +13,15 @@ inline void unpackChunkCoord(uint64_t key, int32_t& x, int32_t& y) {
     y = int32_t(uint32_t(key & 0xFFFFFFFF));
 }
 
+inline uint8_t packSubChunkCoord(int8_t x, int8_t y) {
+    return (uint8_t(uint8_t(x)) << 32) | uint8_t(uint8_t(y));
+}
+
+inline void unpackSubChunkCoord(uint8_t key, int8_t& x, int8_t& y) {
+    x = int8_t(uint32_t(key >> 32));
+    y = int8_t(uint32_t(key & 0xFFFFFFFF));
+}
+
 inline sf::Vector2f normalize(sf::Vector2f vect) {
     if (vect == sf::Vector2f(0.0, 0.0)) return vect;
     float norm = std::sqrt(vect.x * vect.x + vect.y * vect.y);

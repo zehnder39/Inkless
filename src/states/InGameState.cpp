@@ -5,6 +5,7 @@
 #include "src/utils/Math.hpp"
 #include "src/core/Input.hpp"
 #include "src/world/objects/ObjectManager.hpp"
+#include "src/core/RenderContext.hpp"
 
 InGameState::InGameState()
 	:
@@ -14,37 +15,43 @@ InGameState::InGameState()
 
 }
 
-void InGameState::handleInput(InputManager& input) {
+void InGameState::handleInput(InputManager& input, DebugSettings& debug) {
 	player.handleInput(input);
 
 	float zoomRate = 1.05;
 
 	if (input.isActionActive(Action::zoomIn)) zoom *= zoomRate;
 	if (input.isActionActive(Action::zoomOut)) zoom /= zoomRate;
+
+	if (input.isActionTapped(Action::debug)) {
+		std::cout << "Debug mode toggled" << std::endl;
+		debug.showChunkBorders = !debug.showChunkBorders;
+		debug.showObjectIDs = !debug.showObjectIDs;
+	}
 }
 
-void InGameState::update(ObjectManager& objects) {
+void InGameState::update(ObjectManager& objects, TextureManager& textureMan) {
 	visibleChunks.clear();
 	auto bounds = getRenderingBounds();
 	//std::cout << "x bouds are: low= " << get<0>(bounds).x << ", high= " << get<1>(bounds).x << "|| y bouds are: low= " << get<0>(bounds).y << ", high= " << get<1>(bounds).y << std::endl;
 	for (int x = get<0>(bounds).x; x <= get<1>(bounds).x; x++) {
 		for (int y = get<0>(bounds).y; y <= get<1>(bounds).y; y++) {
 			auto id = packChunkCoord(x, y);
-			if (loadedChunks.find(id) == loadedChunks.end()) loadedChunks.insert({ id, Chunk(x, y, random, objects) });
+			if (loadedChunks.find(id) == loadedChunks.end()) loadedChunks.insert({ id, Chunk(x, y, random, objects, textureMan) });
 			visibleChunks.push_back(&loadedChunks.at(id));
 		}
 	}
 }
 
-void InGameState::draw(sf::RenderWindow& window, TextureManager& textures, ObjectManager& objects) {
-	setWindowView(window);
-	for (int i = 0; i < visibleChunks.size(); i++) {
-		visibleChunks[i]->drawGround(window, textures);
+void InGameState::draw(RenderContext& renderContext, ObjectManager& objects) {
+	setWindowView(renderContext.window);
+	for (uint32_t i = 0; i < visibleChunks.size(); i++) {
+		visibleChunks[i]->drawGround(renderContext);
 	}
-	for (int i = 0; i < visibleChunks.size(); i++) {
-		visibleChunks[i]->drawObjects(window, textures, objects);
+	for (uint32_t i = 0; i < visibleChunks.size(); i++) {
+		if (i == static_cast<uint32_t>(visibleChunks.size() / 2)) player.draw(renderContext);
+		visibleChunks[i]->drawObjects(renderContext, objects);
 	}
-	player.draw(window, textures);
 }
 
 void InGameState::setWindowView(sf::RenderWindow& window) {

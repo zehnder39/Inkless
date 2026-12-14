@@ -6,8 +6,9 @@
 #include "src/states/StateFactory.hpp"
 
 class InputManager;
-class TexturManager;
+struct DebugSettings;
 class ObjectManager;
+class TextureManager;
 
 class StateStack {
 	std::vector<std::unique_ptr<State>> stack = {};
@@ -18,9 +19,9 @@ class StateStack {
 	void handleStateRequests();
 
 public:
-	void handleInput(InputManager& input);
-	void update(ObjectManager& objects);
-	void draw(sf::RenderWindow& window, TextureManager& textures, ObjectManager& objects);
+	void handleInput(InputManager& input, DebugSettings& debugSettings);
+	void update(ObjectManager& objects, TextureManager& textures);
+	void draw(RenderContext& renderContext, ObjectManager& objects);
 
 	void requestNewState(StateID id);
 	void requestStatePop();

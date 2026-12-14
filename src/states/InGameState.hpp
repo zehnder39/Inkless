@@ -7,7 +7,7 @@
 #include "src/states/State.hpp"
 #include "src/world/Player.hpp"
 #include "src/world/Chunk.hpp"
-#include "src/world/entities/Ticking.hpp"
+#include "src/world/tickings/Ticking.hpp"
 #include "src/utils/RandomGenerator.hpp"
 
 
@@ -19,9 +19,9 @@ public:
 
 	Player player;
 
-	void handleInput(InputManager& input) override;
-	void update(ObjectManager& objects) override;
-	void draw(sf::RenderWindow& window, TextureManager& textures, ObjectManager& objects) override;
+	void handleInput(InputManager& input, DebugSettings& debug) override;
+	void update(ObjectManager& objects, TextureManager& textureMan) override;
+	void draw(RenderContext& renderContext , ObjectManager& objects) override;
 
 	RandomGenerator random;
 

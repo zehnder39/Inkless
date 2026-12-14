@@ -5,13 +5,14 @@
 #include "src/data/DataIDs.hpp"
 #include "src/data/TextureManager.hpp"
 
-enum class ObjectID {
+enum class ObjectID { // Keep in the same order as registerAllObjects in ObjectRegistering.cpp
 	filledSolid = -4,
 	filledNotSolid = -3,
 	empty = -2,
 	ObjectEntity = -1,
 	Rock,
-	Gutter
+	Gutter,
+	Tree
 };
 
 struct ObjectDef {

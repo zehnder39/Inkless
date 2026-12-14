@@ -3,11 +3,13 @@
 #include <array>
 #include <string_view>
 
-inline constexpr std::array<std::string_view, 17> resourcePaths = {
+inline constexpr std::array<std::string_view, 19> resourcePaths = {
     "ressources/atlas/ground/ground.png",
     "ressources/textures/placeHolder.png",
     "ressources/textures/items/stone_item.png",
+    "ressources/textures/objectEntities/chest.png",
     "ressources/textures/objects/rock.png",
+    "ressources/textures/objects/tree.png",
     "ressources/textures/objects/gutter/gutter_branch_horizontal.png",
     "ressources/textures/objects/gutter/gutter_branch_horizontal_down.png",
     "ressources/textures/objects/gutter/gutter_branch_vertical.png",

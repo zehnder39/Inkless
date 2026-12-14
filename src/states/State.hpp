@@ -3,8 +3,10 @@
 #include <SFML/Graphics.hpp>
 
 class InputManager;
-class TextureManager;
+struct RenderContext;
 class ObjectManager;
+struct DebugSettings;
+class TextureManager;
 
 class State {
 public:
@@ -14,7 +16,7 @@ public:
 
 	virtual ~State() = default;
 
-	virtual void handleInput(InputManager& input) = 0;
-	virtual void update(ObjectManager& objects) = 0;
-	virtual void draw(sf::RenderWindow& window, TextureManager& textures, ObjectManager& objects) = 0;
+	virtual void handleInput(InputManager& input, DebugSettings& debug) = 0;
+	virtual void update(ObjectManager& objects, TextureManager& textures) = 0;
+	virtual void draw(RenderContext& renderContext, ObjectManager& objects) = 0;
 };

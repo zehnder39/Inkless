@@ -4,13 +4,15 @@
 
 #include "src/utils/Constants.hpp"
 #include "src/utils/Math.hpp"
+#include "src/utils/VectorOperators.hpp"
 #include "src/utils/RandomGenerator.hpp"
 
 #include "src/data/DataIDs.hpp"
-#include "src/data/TextureManager.hpp"
+#include "src/core/RenderContext.hpp"
 #include "src/world/objects/ObjectManager.hpp"
+#include "src/world/objectEntities/ObjectEntitiesDefining.hpp"
 
-Chunk::Chunk(int x, int y, RandomGenerator& random, ObjectManager& objectMan) {
+Chunk::Chunk(int x, int y, RandomGenerator& random, ObjectManager& objectMan, TextureManager& textureMan) {
 	position = { x, y };
 	int chunkSize = Constants::World::chunkSize;
 	ground.resize(chunkSize * chunkSize, -1);
@@ -24,39 +26,60 @@ Chunk::Chunk(int x, int y, RandomGenerator& random, ObjectManager& objectMan) {
 
 		generateGround(random, cellPosition, i);
 	}
-	populateChunk(random, objectMan);
+	populateChunk(random, objectMan, textureMan);
 }
 
-void Chunk::drawGround(sf::RenderWindow& window, TextureManager& textures) {
+void Chunk::drawGround(RenderContext& renderContext) {
 	if (groundAtlas == nullptr) {
-		groundAtlas = &textures.getAtlas(static_cast<int>(Data::atlas::ground::ground::grass1));
-		for (int i = 0; i < ground.size(); i++) {
-			addToGroundVertices(textures, i);
+		groundAtlas = &renderContext.textures.getAtlas(static_cast<int>(Data::atlas::ground::ground::grass1));
+		for (uint32_t i = 0; i < ground.size(); i++) {
+			addToGroundVertices(renderContext, i);
 		}
 	}
-	window.draw(groundVertices, groundAtlas);
+	if (renderContext.debug.showChunkBorders) {
+		sf::RectangleShape border(sf::Vector2f(Constants::World::chunkSize * Constants::World::cellSize, Constants::World::chunkSize * Constants::World::cellSize));
+		border.setPosition({ static_cast<float>(position.x * Constants::World::chunkSize * Constants::World::cellSize), static_cast<float>(position.y * Constants::World::chunkSize * Constants::World::cellSize) });
+		border.setFillColor(sf::Color(0, 0, 0, 0));
+		border.setOutlineColor(sf::Color(255, 0, 0));
+		border.setOutlineThickness(1.f);
+		renderContext.window.draw(border);
+	}
+	renderContext.window.draw(groundVertices, groundAtlas);
 }
 
-void Chunk::drawObjects(sf::RenderWindow& window, TextureManager& textures, ObjectManager& objectMan) {
-	for (int i = 0; i < objects.size(); i++) {
+void Chunk::drawObjects(RenderContext& renderContext, ObjectManager& objectMan) {
+	
+	for (int32_t i = 0; i < objects.size(); i++) {
 		int objectID = objects[i];
-		if (objectID < 0) continue;
+		if (objectID == static_cast<int>(ObjectID::filledSolid) && renderContext.debug.showObjectIDs) objectID = static_cast<int>(ObjectID::Gutter);
+		if (objectID < -1) continue;
+		if (objectID == static_cast<int>(ObjectID::ObjectEntity)) {
+			uint8_t key = packSubChunkCoord(i % Constants::World::chunkSize, i / Constants::World::chunkSize);
+			objectEntities[key]->draw(renderContext);
+			continue;
+		}
 		ObjectDef object = objectMan.getObject(static_cast<ObjectID>(objectID));
-		sf::Sprite sprite(textures.getTexture(static_cast<int>(object.textureID)));
+		sf::Sprite sprite(renderContext.textures.getTexture(static_cast<int>(object.textureID)));
 		sf::Vector2f pos = {
 			static_cast<float>((position.x * Constants::World::chunkSize + i % Constants::World::chunkSize) * Constants::World::cellSize),
 			static_cast<float>((position.y * Constants::World::chunkSize + i / Constants::World::chunkSize) * Constants::World::cellSize)
 		};
 		sprite.setPosition(pos);
-		sprite.setScale(object.textureScale);
-		window.draw(sprite);
+		if (!renderContext.debug.showObjectIDs) sprite.setScale(object.textureScale);
+
+		sf::Vector2f objectFootprint = sprite.getScale() * Constants::World::cellSize;
+		float yOffset = objectFootprint.y - sprite.getGlobalBounds().size.y ;
+		float xOffset = (objectFootprint.x - sprite.getGlobalBounds().size.x) / 2;
+		sprite.move({ xOffset, yOffset });
+
+		renderContext.window.draw(sprite);
 	}
 }
 
-void Chunk::addToGroundVertices(TextureManager& textures, int id) {
+void Chunk::addToGroundVertices(RenderContext& renderContext, int id) {
 	
 	int textureID = ground[id];
-	auto [textureSize, textureStart] = textures.getRect(textureID);
+	auto [textureSize, textureStart] = renderContext.textures.getRect(textureID);
 	
 	int chunkSize = Constants::World::chunkSize;
 	int cellSize = Constants::World::cellSize;
@@ -84,7 +107,7 @@ void Chunk::addToGroundVertices(TextureManager& textures, int id) {
 }
 
 void Chunk::generateGround(RandomGenerator& random, sf::Vector2i rPosition, int index) {
-	
+
 	float humidityLow = random.perlin(rPosition.x * 0.003f, rPosition.y * 0.003f, 0);
 	float humidityHigh = random.perlin(rPosition.x * 0.06f, rPosition.y * 0.06f, 1);
 	float humidity = (20 * humidityLow + humidityHigh) / 21.f;
@@ -109,12 +132,9 @@ void Chunk::generateGround(RandomGenerator& random, sf::Vector2i rPosition, int 
 		else ground[index] = static_cast<int>(Data::atlas::ground::ground::gravel2);
 	}
 	else  ground[index] = static_cast<int>(Data::atlas::ground::ground::dirt);
-	
-	//if ((position.x + position.y) % 2) ground[index] = static_cast<int>(Data::atlas::ground::ground::dirt);
-	//else  ground[index] = static_cast<int>(Data::atlas::ground::ground::grass1);
 }
 
-void Chunk::populateChunk(RandomGenerator& random, ObjectManager& objectMan) {
+void Chunk::populateChunk(RandomGenerator& random, ObjectManager& objectMan, TextureManager& textureMan) {
 	for (int cx = -1; cx < 2; cx++) {
 		for (int cy = -1; cy < 2; cy++) {
 			for (int index = 0; index < objects.size(); index++) {
@@ -123,7 +143,11 @@ void Chunk::populateChunk(RandomGenerator& random, ObjectManager& objectMan) {
 				if (obj) {
 					sf::Vector2i cPosition = position + sf::Vector2i(cx, cy);
 					sf::Vector2i subPosition = { index % Constants::World::chunkSize, index / Constants::World::chunkSize };
-					softPlaceObject(cPosition, subPosition, ObjectID::Rock, objectMan);
+					bool tree = random.getRandomInt(cellPosition.x, cellPosition.y, 2) % 2 == 0;
+					bool chest = random.getRandomInt(cellPosition.x, cellPosition.y, 3) % 3 == 0;
+					if (tree) softPlaceObject(cPosition, subPosition, ObjectID::Tree, objectMan);
+					else if (chest) softPlaceObject(cPosition, subPosition, std::make_unique<ChestEntity>(cPosition, subPosition, textureMan));
+					else softPlaceObject(cPosition, subPosition, ObjectID::Rock, objectMan);
 				}
 			}
 		}
@@ -136,7 +160,10 @@ bool Chunk::softPlaceObject(sf::Vector2i chunkPosition, sf::Vector2i subPosition
 		for (int y = 0; y < object.size; y++) {
 			auto [nChunkPosition, nSubPosition] = clampSubChunk(chunkPosition, subPosition + sf::Vector2i(x, y));
 			int index = nSubPosition.x + nSubPosition.y * Constants::World::chunkSize;
-			if (nChunkPosition == position && objects[index] != static_cast<int>(ObjectID::empty)) return false;
+			if (nChunkPosition == position && objects[index] != static_cast<int>(ObjectID::empty)) {
+				if (chunkPosition.x < 0 && chunkPosition.y < 0) std::cout << "Failed to place" << std::endl;
+				return false;
+			}
 		}
 	}
 	bool crossedChunk = false;
@@ -155,5 +182,36 @@ bool Chunk::softPlaceObject(sf::Vector2i chunkPosition, sf::Vector2i subPosition
 			}
 		}
 	}
+	return crossedChunk;
+}
+
+bool Chunk::softPlaceObject(sf::Vector2i chunkPosition, sf::Vector2i subPosition, std::unique_ptr<ObjectEntity> object) {
+	for (int x = 0; x < object->size; x++) {
+		for (int y = 0; y < object->size; y++) {
+			auto [nChunkPosition, nSubPosition] = clampSubChunk(chunkPosition, subPosition + sf::Vector2i(x, y));
+			int index = nSubPosition.x + nSubPosition.y * Constants::World::chunkSize;
+			if (nChunkPosition == position && objects[index] != static_cast<int>(ObjectID::empty)) {
+				if (chunkPosition.x < 0 && chunkPosition.y < 0) std::cout << "Failed to place" << std::endl;
+				return false;
+			}
+		}
+	}
+	bool crossedChunk = false;
+	for (int x = 0; x < object->size; x++) {
+		for (int y = 0; y < object->size; y++) {
+			ObjectID wID;
+			if (x == 0 && y == 0) wID = ObjectID::ObjectEntity;
+			else if (object->solid) wID = ObjectID::filledSolid;
+			else wID = ObjectID::filledNotSolid;
+
+			auto [nChunkPosition, nSubPosition] = clampSubChunk(chunkPosition, subPosition + sf::Vector2i(x, y));
+			if (nChunkPosition != position) crossedChunk = true;
+			else {
+				int index = nSubPosition.x + nSubPosition.y * Constants::World::chunkSize;
+				objects[index] = static_cast<int>(wID);
+			}
+		}
+	}
+	objectEntities[packSubChunkCoord(subPosition.x, subPosition.y)] = std::move(object);
 	return crossedChunk;
 }

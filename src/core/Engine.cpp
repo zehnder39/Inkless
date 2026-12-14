@@ -4,31 +4,33 @@
 #include "src/utils/Constants.hpp"
 
 
-Engine::Engine() 
-	:
-	states(),
+Engine::Engine()
+    :
+    states(),
+    input(),
+    objects(),
 	window(sf::VideoMode({ 1920, 1080 }), "Inkless", sf::State::Fullscreen),
-	input(),
+	debugSettings(),
 	textures(),
-    objects()
-{
-	window.setVerticalSyncEnabled(Constants::Window::VSinc);
-	window.setFramerateLimit(Constants::Window::maxFps);
-}
+    renderContext{ window, debugSettings, textures } 
+    {
+        window.setVerticalSyncEnabled(Constants::Window::VSinc);
+        window.setFramerateLimit(Constants::Window::maxFps);
+    }
 
 void Engine::draw() {
-	states.draw(window, textures, objects);
+	states.draw(renderContext, objects);
 }
 
 void Engine::handleInput() {
 
 
-	states.handleInput(input);
+	states.handleInput(input, debugSettings);
 }
 
 void Engine::update()
 {
-	states.update(objects);
+	states.update(objects, textures);
 }
 
 void Engine::run() {

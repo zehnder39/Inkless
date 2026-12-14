@@ -16,23 +16,11 @@
     <Filter Include="Fichiers d%27en-tête\world">
       <UniqueIdentifier>{39466eb4-2a17-4f21-bac9-51b0fce2d4f1}</UniqueIdentifier>
     </Filter>
-    <Filter Include="Fichiers d%27en-tête\world\entities">
-      <UniqueIdentifier>{3b12cb9e-20ea-49db-8264-916fa54158ae}</UniqueIdentifier>
-    </Filter>
     <Filter Include="Fichiers d%27en-tête\world\objects">
       <UniqueIdentifier>{48dd2c01-81da-424e-8cf1-93e8a80e895b}</UniqueIdentifier>
     </Filter>
-    <Filter Include="Fichiers d%27en-tête\world\entities\entities">
-      <UniqueIdentifier>{0651d0dd-7c1f-4311-9287-19e4e844687f}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Fichiers d%27en-tête\world\entities\objectEntities">
-      <UniqueIdentifier>{1d6016b6-b276-4821-95c8-6424d82e8b47}</UniqueIdentifier>
-    </Filter>
     <Filter Include="Fichiers d%27en-tête\utils">
       <UniqueIdentifier>{38a6c1c8-f1b7-4268-bc0c-569b4da95559}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Fichiers d%27en-tête\states">
-      <UniqueIdentifier>{c3030b1f-5a88-44bd-b167-8ad9880246af}</UniqueIdentifier>
     </Filter>
     <Filter Include="Fichiers d%27en-tête\data">
       <UniqueIdentifier>{6e70724e-fa61-42b5-bdd3-208a5765b697}</UniqueIdentifier>
@@ -57,6 +45,24 @@
     </Filter>
     <Filter Include="Fichiers sources\utils">
       <UniqueIdentifier>{9c0cebc0-2d20-455d-b722-8f4fce9c5044}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Fichiers d%27en-tête\world\objectEntites">
+      <UniqueIdentifier>{7e584b25-c3e4-46a6-947a-2559b77ab3f8}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Fichiers sources\world\objects">
+      <UniqueIdentifier>{175428b4-9a2b-4a17-95d8-9c925f53a30a}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Fichiers sources\world\objectEntities">
+      <UniqueIdentifier>{fa9e507b-66cc-43f4-8edc-ca4359254503}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Fichiers d%27en-tête\world\tickings">
+      <UniqueIdentifier>{3b12cb9e-20ea-49db-8264-916fa54158ae}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Fichiers d%27en-tête\world\tickings\entities">
+      <UniqueIdentifier>{0651d0dd-7c1f-4311-9287-19e4e844687f}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Fichiers d%27en-tête\states">
+      <UniqueIdentifier>{c3030b1f-5a88-44bd-b167-8ad9880246af}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
   <ItemGroup>
@@ -84,12 +90,6 @@
     <ClCompile Include="src\data\TextureManager.cpp">
       <Filter>Fichiers sources\data</Filter>
     </ClCompile>
-    <ClCompile Include="src\world\objects\ObjectRegistering.cpp">
-      <Filter>Fichiers sources\world</Filter>
-    </ClCompile>
-    <ClCompile Include="src\world\objects\ObjectManager.cpp">
-      <Filter>Fichiers sources\world</Filter>
-    </ClCompile>
     <ClCompile Include="src\world\items\ItemDef.hpp">
       <Filter>Fichiers d%27en-tête\world\items</Filter>
     </ClCompile>
@@ -102,6 +102,18 @@
     <ClCompile Include="src\utils\RandomGenerator.cpp">
       <Filter>Fichiers sources\utils</Filter>
     </ClCompile>
+    <ClCompile Include="src\world\objects\ObjectManager.cpp">
+      <Filter>Fichiers sources\world\objects</Filter>
+    </ClCompile>
+    <ClCompile Include="src\world\objects\ObjectRegistering.cpp">
+      <Filter>Fichiers sources\world\objects</Filter>
+    </ClCompile>
+    <ClCompile Include="src\world\objectEntities\ObjectEntity.cpp">
+      <Filter>Fichiers sources\world\objectEntities</Filter>
+    </ClCompile>
+    <ClCompile Include="src\world\objectEntities\ObjectEntitiesDefining.cpp">
+      <Filter>Fichiers sources\world\objectEntities</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="src\world\Chunk.hpp">
@@ -110,19 +122,10 @@
     <ClInclude Include="src\world\Player.hpp">
       <Filter>Fichiers d%27en-tête\world</Filter>
     </ClInclude>
-    <ClInclude Include="src\world\entities\Entity.hpp">
-      <Filter>Fichiers d%27en-tête\world\entities</Filter>
-    </ClInclude>
     <ClInclude Include="src\world\objects\ObjectDef.hpp">
       <Filter>Fichiers d%27en-tête\world\objects</Filter>
     </ClInclude>
-    <ClInclude Include="src\world\entities\objectEntities\ObjectEntity.hpp">
-      <Filter>Fichiers d%27en-tête\world\entities\objectEntities</Filter>
-    </ClInclude>
     <ClInclude Include="src\utils\UiUtil.hpp">
-      <Filter>Fichiers d%27en-tête\utils</Filter>
-    </ClInclude>
-    <ClInclude Include="src\utils\Constants.hpp">
       <Filter>Fichiers d%27en-tête\utils</Filter>
     </ClInclude>
     <ClInclude Include="src\states\State.hpp">
@@ -136,9 +139,6 @@
     </ClInclude>
     <ClInclude Include="src\states\InGameState.hpp">
       <Filter>Fichiers d%27en-tête\states</Filter>
-    </ClInclude>
-    <ClInclude Include="src\world\entities\Ticking.hpp">
-      <Filter>Fichiers d%27en-tête\world\entities</Filter>
     </ClInclude>
     <ClInclude Include="src\data\TextureManager.hpp">
       <Filter>Fichiers d%27en-tête\data</Filter>
@@ -169,6 +169,27 @@
     </ClInclude>
     <ClInclude Include="src\world\objects\ObjectRegistering.hpp">
       <Filter>Fichiers d%27en-tête\world\objects</Filter>
+    </ClInclude>
+    <ClInclude Include="src\core\RenderContext.hpp">
+      <Filter>Fichiers d%27en-tête\core</Filter>
+    </ClInclude>
+    <ClInclude Include="src\world\tickings\entites\Entity.hpp">
+      <Filter>Fichiers d%27en-tête\world\tickings\entities</Filter>
+    </ClInclude>
+    <ClInclude Include="src\utils\VectorOperators.hpp">
+      <Filter>Fichiers d%27en-tête\utils</Filter>
+    </ClInclude>
+    <ClInclude Include="src\world\objectEntities\ObjectEntitiesDefining.hpp">
+      <Filter>Fichiers d%27en-tête\world\objectEntites</Filter>
+    </ClInclude>
+    <ClInclude Include="src\utils\Constants.hpp">
+      <Filter>Fichiers d%27en-tête\core</Filter>
+    </ClInclude>
+    <ClInclude Include="src\world\objectEntities\ObjectEntity.hpp">
+      <Filter>Fichiers d%27en-tête\world</Filter>
+    </ClInclude>
+    <ClInclude Include="src\world\tickings\Ticking.hpp">
+      <Filter>Fichiers d%27en-tête\world\objectEntites</Filter>
     </ClInclude>
   </ItemGroup>
 </Project>

@@ -1,6 +1,6 @@
 #include "src/world/Player.hpp"
 #include "src/core/Input.hpp"
-#include "src/data/TextureManager.hpp"
+#include "src/core/RenderContext.hpp"
 #include "src/data/DataIDs.hpp"
 #include "src/utils/Constants.hpp"
 
@@ -15,11 +15,11 @@ void Player::handleInput(InputManager& input) {
 	if (input.isActionActive(Action::moveLeft))	 position.x -= 5.f;
 }
 
-void Player::draw(sf::RenderWindow& window, TextureManager& textures) {
-	sf::Texture texture = textures.getTexture(static_cast<int>(Data::textures::player::ID::squid_player));
+void Player::draw(RenderContext& renderContext) {
+	sf::Texture texture = renderContext.textures.getTexture(static_cast<int>(Data::textures::player::ID::squid_player));
 	sf::Sprite sprite(texture);
 	sprite.setPosition(position);
-	window.draw(sprite);
+	renderContext.window.draw(sprite);
 }
 
 sf::Vector2i Player::getChunk() {

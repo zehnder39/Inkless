@@ -27,30 +27,36 @@ namespace Data {
                 stone_item = 2,
             };
         }
+        namespace objectEntities {
+            enum class ID : uint16_t {
+                chest = 3,
+            };
+        }
         namespace objects {
             enum class ID : uint16_t {
-                rock = 3,
+                rock = 4,
+                tree = 5,
             };
             namespace gutter {
                 enum class ID : uint16_t {
-                    gutter_branch_horizontal = 4,
-                    gutter_branch_horizontal_down = 5,
-                    gutter_branch_vertical = 6,
-                    gutter_down = 7,
-                    gutter_down_left = 8,
-                    gutter_horizontal = 9,
-                    gutter_point = 10,
-                    gutter_right = 11,
-                    gutter_up = 12,
-                    gutter_up_left = 13,
-                    gutter_vertical = 14,
+                    gutter_branch_horizontal = 6,
+                    gutter_branch_horizontal_down = 7,
+                    gutter_branch_vertical = 8,
+                    gutter_down = 9,
+                    gutter_down_left = 10,
+                    gutter_horizontal = 11,
+                    gutter_point = 12,
+                    gutter_right = 13,
+                    gutter_up = 14,
+                    gutter_up_left = 15,
+                    gutter_vertical = 16,
                 };
             }
         }
         namespace player {
             enum class ID : uint16_t {
-                squid_jump = 15,
-                squid_player = 16,
+                squid_jump = 17,
+                squid_player = 18,
             };
         }
     }

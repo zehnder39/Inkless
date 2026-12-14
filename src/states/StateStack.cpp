@@ -1,7 +1,7 @@
 #include "src/states/StateStack.hpp"
 #include "src/core/Input.hpp"
 #include "src/states/StateRegistering.hpp"
-#include "src/data/TextureManager.hpp"
+#include "src/core/RenderContext.hpp"
 #include "src/world/objects/ObjectManager.hpp"
 
 	StateStack::StateStack()
@@ -11,33 +11,33 @@
 		registerAllStates(factory);
 	}
 
-void StateStack::handleInput(InputManager& input) {
+void StateStack::handleInput(InputManager& input, DebugSettings& debugSettings) {
 	for (int i = stack.size() - 1; i >= 0; i--) {
 		State& state = *stack[i];
-		state.handleInput(input);
+		state.handleInput(input, debugSettings);
 
 		if (state.blockInput()) return;
 	}
 }
 
-void StateStack::update(ObjectManager& objects) {
+void StateStack::update(ObjectManager& objects, TextureManager& textures) {
 	for (int i = stack.size() - 1; i >= 0; i--) {
 		State& state = *stack[i];
-		state.update(objects);
+		state.update(objects, textures);
 		
 		if (state.blockUpdate()) return;
 	}
 	handleStateRequests();
 }
 
-void StateStack::draw(sf::RenderWindow& window, TextureManager& textures, ObjectManager& objects) {
+void StateStack::draw(RenderContext& renderContext, ObjectManager& objects) {
 	int start = stack.size() - 1;
 
 	if (start < 0) return;
 
 	while (!stack[start]->blockDraw()) { start--; }
-	for (int i = start; i < stack.size(); i++) {
-		stack[i]->draw(window, textures, objects);
+	for (uint32_t i = start; i < stack.size(); i++) {
+		stack[i]->draw(renderContext, objects);
 	}
 }
 

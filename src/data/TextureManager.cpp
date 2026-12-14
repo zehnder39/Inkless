@@ -9,7 +9,7 @@ TextureManager::TextureManager() {
 }
 
 void TextureManager::loadTextures() {
-	for (int i = 0; i < resourcePaths.size(); i++) {
+	for (uint32_t i = 0; i < resourcePaths.size(); i++) {
 		sf::Texture texture;
 		std::string_view path = resourcePaths[i];
 		if (texture.loadFromFile(path)) textures.push_back(texture);
@@ -29,7 +29,7 @@ const sf::Texture& TextureManager::getTexture(int id) {
 void TextureManager::setRects(std::string_view path, int id) {
 	int dot = path.find_last_of('.');
 	std::string metaPath = std::string(path.substr(0, dot));
-	metaPath = metaPath + std::string(".meta");
+	metaPath = metaPath + std::string(".atlasmeta");
 	std::ifstream metaFile(metaPath);
 	if (!metaFile.is_open()) {
 		std::cerr << "Failed to open metadata file: " << metaPath << '\n';
